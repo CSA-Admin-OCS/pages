@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OCS Pages
+Comment=Open Coding Society desktop app
+Exec="@APP_DIR@/ocs-pages"
+Icon=com.opencodingsociety.Pages
+Terminal=false
+Categories=Education;
+StartupNotify=true
