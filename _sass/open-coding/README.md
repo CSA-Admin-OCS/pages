@@ -146,6 +146,9 @@ Elements are built from a few shared pieces, so each one adds only what is its o
 
 - `surface` (`mixins/_panel.scss`): the 1px ring, rounded corners, panel and text color
   that cards, rows, menus and previews are drawn on
+- `overlay-panel`: a stronger theme-aware ring and shadow for a panel above page content;
+  its positioning, visibility and any backdrop remain the caller's responsibility
+- `viewer-toolbar`: the shared layout and themed surface for viewer controls
 - `accent-tint`: the accent ring and tint of a hovered, active or chosen item
 - `kicker`: small capitals over a title or a group
 - `.ocs__truncate`, which other parts `@extend` for one line that ends in "…"
@@ -250,7 +253,9 @@ and [`grids.md`](../../_projects/lessons/sass/navigation/grids.md).
 
 Give each iframe a `title` that says what it shows: screen readers announce it.
 See [`elements/embeds`](elements/embeds). The UI Builder's Embed your app and
-Video blocks load their pages in this frame.
+Video blocks load their pages in this frame. The call page (`/calls/`) puts each camera
+and shared screen in `ocs__embed ocs__embed--video` on a `<video playsinline>`, with an
+`aria-label` in place of the title.
 
 ### Form fields
 
@@ -284,7 +289,8 @@ See [`elements/forms/fields`](elements/forms/fields). The Profile page
 `ocs__avatar`: a round avatar with a person's initials in the accent color.
 Write it as an `<abbr>` with the full name in `title`, not a `<span>` or
 `<div>`: preset themes recolor every span and div to the text color. See
-[`elements/avatars`](elements/avatars).
+[`elements/avatars`](elements/avatars). The call page shows one in place of the
+video of someone whose camera is off.
 
 ### Tables
 
@@ -298,7 +304,8 @@ Write it as an `<abbr>` with the full name in `title`, not a `<span>` or
 ```
 
 Use `ocs__table-wrap` for horizontal scrolling and `ocs__table` for theme-aware
-headers, borders, alternating rows, and hover states.
+headers, borders, alternating rows, and hover states. Add `ocs__table--list` for
+a compact, unstriped list with separators and quiet uppercase headers.
 
 See [`elements/tables`](elements/tables).
 
@@ -398,7 +405,7 @@ See [`elements/tabs`](elements/tabs). The Dashboard uses this for its tab bar.
 How a page shows/hides the modal (a `hidden`/`open` class, an
 `aria-hidden` attribute) is up to the page — this only styles the chrome.
 - `ocs__modal-card--wide`: a 48rem card for a modal that holds a list or a
-  browser rather than a short form, like a group's shared files
+  browser rather than a short form, like the Files dialog in Messages (`/dm`)
 
 See [`elements/modals`](elements/modals).
 Dashboard and Analytics Dashboard use the plain card+close shape; Calendar
@@ -438,8 +445,8 @@ and Profile's face scanner use the full header/actions shape.
 - `ocs__file-actions`: buttons at the end of the row
 - `ocs__file-preview`: an image, video, PDF frame or `<pre>` of text shown with a file
 
-See [`elements/files`](elements/files). It's for a group's shared files, an upload
-tray, or the files under a chat message.
+See [`elements/files`](elements/files). Messages (`/dm`) shows shared files, the upload
+tray and the files under a message this way.
 
 ### Progress
 
@@ -477,8 +484,8 @@ See [`elements/progress`](elements/progress).
 - `ocs__menu-foot`: a muted line of keyboard help
 
 Write headings, names and hints as `<b>`, `<strong>` and `<em>`, not spans. See
-[`elements/menus`](elements/menus). It's for an attach menu, a slash-command picker
-or a message's More actions.
+[`elements/menus`](elements/menus). Messages uses it for the Attach menu; it fits a
+slash-command picker or a message's More actions too.
 
 ### Nav cards
 
