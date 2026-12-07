@@ -2,6 +2,8 @@
 
 See [OCS-in-a-Kit architecture](docs/ARCHITECTURE.md) for the system's
 proposed products, ownership boundaries, and current status.
+See [Website construction rules](docs/WEBSITE_RULES.md) for what goes into the
+Website (portfolio) derivative and what stays in Pages for Business and Education.
 
 This project is the starting place for tools that will construct Website,
 Business, and Education derivatives from Pages. The
